@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Простой нейтральный фон адаптивной иконки-заглушки. Замените на
+         фирменный цвет/логотип, когда появится дизайн — см. README.md. -->
+    <color name="ic_launcher_background">#1E88E5</color>
+</resources>

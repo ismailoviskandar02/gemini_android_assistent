@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Плейсхолдер-глиф для лаунчер-иконки: стилизованный "чат/сообщение" со
+     звёздочкой (намёк на AI). Это временная заглушка, не финальный дизайн —
+     см. README.md, раздел про иконку. Оптимальный размер safe zone для
+     adaptive icon — 66dp в центре холста 108dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,34 h52 a10,10 0 0 1 10,10 v26 a10,10 0 0 1 -10,10 h-30 l-14,12 v-12 h-8 a10,10 0 0 1 -10,-10 v-26 a10,10 0 0 1 10,-10 z" />
+    <path
+        android:fillColor="#1E88E5"
+        android:pathData="M79,22 l3.6,8.4 8.4,3.6 -8.4,3.6 -3.6,8.4 -3.6,-8.4 -8.4,-3.6 8.4,-3.6 z" />
+</vector>

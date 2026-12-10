@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Требуется для вызовов Gemini API, Gmail REST API, а с Этапа 4 — и для TDLib (MTProto-соединение с серверами Telegram) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+        Этап 8: READ_SMS используется SmsSourceAdapter (чтение Telephony.Sms.Inbox
+        через ContentResolver), запрашивается в рантайме на экране «SMS»
+        (ui/sms/SmsSettingsScreen.kt). RECEIVE_SMS объявлено на будущее — приём
+        новых SMS "на лету" через BroadcastReceiver не реализован в этом MVP,
+        синхронизация SMS, как и Gmail/Telegram, пока ручная (по кнопке).
+    -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <!-- required=false: SMS — необязательный источник, приложение не должно быть скрыто в Play Store на устройствах без телефонии (например, планшетах). -->
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <!--
+        Этап 3: уведомление о готовом дневном дайджесте. На Android 13+ (API 33)
+        это опасное разрешение, запрашивается в рантайме на экране дайджеста
+        (ui/digest/DigestScreen.kt) — без него дайджест всё равно формируется и
+        сохраняется в историю, просто без системного уведомления.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".MyApplication"
+        android:allowBackup="false"
+        android:label="AI Assistant"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/Theme.AiAssistant"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AiAssistant">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Этап 3: MyApplication сама реализует Configuration.Provider и создаёт
+            WorkManager с кастомным WorkerFactory (DigestWorker получает
+            репозитории из AppContainer, а не через конструктор без аргументов).
+            Штатный автоматический инициализатор WorkManager (через
+            androidx.startup) отключается ниже — иначе при первом обращении к
+            WorkManager.getInstance() будет исключение "WorkManager is already
+            initialized". См. https://developer.android.com/topic/libraries/architecture/workmanager/advanced/custom-configuration
+        -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup.InitializationProvider"
+                tools:node="remove" />
+        </provider>
+    </application>
+</manifest>
